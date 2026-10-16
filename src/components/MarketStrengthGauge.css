@@ -1,0 +1,49 @@
+.gauge {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gauge__title {
+  align-self: flex-start;
+  font-size: 13px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.gauge__svg { width: 100%; max-width: 220px; }
+
+.gauge__score {
+  font-size: 30px;
+  font-weight: 600;
+  margin-top: -6px;
+}
+
+.gauge__label {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.gauge__label--strong-sell,
+.gauge__label--sell { color: var(--gauge-red); }
+.gauge__label--neutral { color: var(--gauge-blue); }
+.gauge__label--buy,
+.gauge__label--strong-buy { color: var(--gauge-green); }
+
+.gauge__legend {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 220px;
+  margin-top: 12px;
+  font-size: 10.5px;
+  color: var(--text-faint);
+}

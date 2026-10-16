@@ -1,0 +1,116 @@
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar__brand {
+  font-family: var(--font-display);
+  font-size: 18px;
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sidebar__brand span { color: var(--accent); }
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+  gap: 2px;
+  flex: 1;
+}
+
+.sidebar__nav-item {
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.sidebar__nav-item:hover { color: var(--text-primary); }
+
+.sidebar__nav-item.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.sidebar__footer {
+  padding: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.sidebar__tier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sidebar__tier-badge {
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid var(--hairline);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.sidebar__tier-badge.is-premium {
+  color: var(--gauge-green);
+  border-color: rgba(22,163,74,0.35);
+}
+
+.sidebar__upgrade {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sidebar__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.sidebar__user-name { font-size: 13px; font-weight: 600; }
+.sidebar__user-email { font-size: 11.5px; color: var(--text-faint); }
+
+.sidebar__logout {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--text-muted);
+  padding: 8px 0;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+}
+
+.sidebar__logout:hover { color: var(--text-primary); border-color: var(--text-faint); }

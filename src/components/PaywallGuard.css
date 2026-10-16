@@ -1,0 +1,35 @@
+.paywall {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 15, 26, 0.86);
+  backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  z-index: 5;
+}
+
+.paywall__icon { font-size: 26px; margin-bottom: 10px; }
+
+.paywall h3 { font-size: 17px; margin-bottom: 8px; }
+
+.paywall p {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  max-width: 320px;
+  margin: 0 0 18px;
+}
+
+.paywall button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 13.5px;
+}

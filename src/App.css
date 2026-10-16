@@ -1,0 +1,87 @@
+.auth-success {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, rgba(8, 123, 255, 0.16), transparent 34%),
+    rgba(7, 11, 20, 0.97);
+  animation: auth-success-fade 1.8s ease forwards;
+}
+
+.auth-success__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: auth-success-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.auth-success__icon {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  box-shadow: 0 0 36px rgba(8, 123, 255, 0.32), inset 0 0 24px rgba(8, 123, 255, 0.14);
+  animation: auth-success-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.auth-success__icon svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.auth-success__icon path {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  animation: auth-success-check 0.45s 0.28s ease forwards;
+}
+
+.auth-success__title {
+  margin: 22px 0 4px;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.auth-success__message {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@keyframes auth-success-fade {
+  0%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes auth-success-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes auth-success-pop {
+  from { opacity: 0; transform: scale(0.65); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes auth-success-check {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-success { animation: none; }
+  .auth-success__content,
+  .auth-success__icon { animation: none; }
+  .auth-success__icon path { animation: none; stroke-dashoffset: 0; }
+}

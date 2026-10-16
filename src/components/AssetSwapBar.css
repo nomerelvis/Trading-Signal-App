@@ -1,0 +1,31 @@
+.asset-bar {
+  display: flex;
+  gap: 8px;
+  padding: 4px 4px 12px;
+  overflow-x: auto;
+}
+
+.asset-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.asset-pill:hover { color: var(--text-primary); }
+
+.asset-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.asset-pill__lock { font-size: 11px; opacity: 0.7; }
