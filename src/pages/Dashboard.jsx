@@ -8,6 +8,7 @@ import ChartArea from '../components/ChartArea.jsx';
 import SignalExecutionPanel from '../components/SignalExecutionPanel.jsx';
 import MarketStrengthGauge from '../components/MarketStrengthGauge.jsx';
 import PaywallGuard from '../components/PaywallGuard.jsx';
+import TickerMarquee from '../components/TickerMarquee.jsx';
 import './Dashboard.css';
 
 export default function Dashboard() {
@@ -66,6 +67,7 @@ export default function Dashboard() {
       <Sidebar active={navSection} onNavigate={setNavSection} />
 
       <main className="dashboard__main scrollbar-thin">
+        <TickerMarquee />
         <header className="dashboard__header">
           <div>
             <h1>{activeAsset?.displayName ?? '\u2014'}</h1>
