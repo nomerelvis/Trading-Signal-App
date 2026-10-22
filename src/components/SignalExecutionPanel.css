@@ -30,6 +30,7 @@
 
 .signal-badge--buy { background: var(--buy-soft); color: var(--gauge-green); }
 .signal-badge--sell { background: var(--sell-soft); color: var(--gauge-red); }
+.signal-badge--flat { background: rgba(131, 143, 168, 0.14); color: var(--text-muted); }
 
 .signal-status {
   font-size: 12px;

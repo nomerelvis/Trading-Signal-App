@@ -18,6 +18,11 @@
   margin-bottom: 4px;
 }
 
+.gauge--dimmed .gauge__svg,
+.gauge--dimmed .gauge__score {
+  opacity: 0.45;
+}
+
 .gauge__svg { width: 100%; max-width: 220px; }
 
 .gauge__score {
@@ -37,6 +42,7 @@
 .gauge__label--neutral { color: var(--gauge-blue); }
 .gauge__label--buy,
 .gauge__label--strong-buy { color: var(--gauge-green); }
+.gauge__label--muted { color: var(--text-muted); }
 
 .gauge__legend {
   display: flex;

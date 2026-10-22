@@ -1,18 +1,20 @@
 import React from 'react';
 import './MarketStrengthGauge.css';
 
-const LABEL_TEXT = {
-  STRONG_SELL: 'Strong Sell',
-  SELL: 'Sell',
-  NEUTRAL: 'Neutral',
-  BUY: 'Buy',
-  STRONG_BUY: 'Strong Buy',
-};
-
-// strength: Strength — from GET /api/assets/:symbol/strength
-// { score: 0-100, label, components: { rsi, macd, maConvergence } }
-export default function MarketStrengthGauge({ strength }) {
-  const score = strength?.score ?? 50;
+// signal: model response from GET /api/signals/:symbol
+export default function MarketStrengthGauge({ signal }) {
+  const isReady = signal?.status === 'ok';
+  const score = isReady && Number.isFinite(signal.strength)
+    ? Math.max(0, Math.min(100, signal.strength))
+    : 50;
+  const label = isReady
+    ? signal.gaugeLabel ?? 'Neutral'
+    : signal?.status === 'warmup'
+      ? `Warming up: ${signal.warmupDays ?? 0}/${signal.needDays ?? 0} days`
+      : 'No signal yet';
+  const labelClass = isReady
+    ? ` gauge__label--${label.toLowerCase().replace(/\s+/g, '-')}`
+    : ' gauge__label--muted';
   // Map 0-100 onto a 180deg arc: -90deg (far left / sell) to +90deg (far right / buy).
   const angle = -90 + (score / 100) * 180;
   const needleRad = (angle * Math.PI) / 180;
@@ -23,7 +25,7 @@ export default function MarketStrengthGauge({ strength }) {
   const needleY = cy - r * Math.cos(needleRad);
 
   return (
-    <div className="gauge">
+    <div className={`gauge${isReady ? '' : ' gauge--dimmed'}`}>
       <h3 className="gauge__title">Market Strength</h3>
       <svg viewBox="0 0 200 120" className="gauge__svg">
         <defs>
@@ -39,9 +41,7 @@ export default function MarketStrengthGauge({ strength }) {
       </svg>
 
       <div className="gauge__score mono">{score}</div>
-      <div className={`gauge__label gauge__label--${strength?.label?.toLowerCase().replace('_', '-')}`}>
-        {LABEL_TEXT[strength?.label] ?? '\u2014'}
-      </div>
+      <div className={`gauge__label${labelClass}`}>{label}</div>
 
       <div className="gauge__legend">
         <span>Strong Sell</span>

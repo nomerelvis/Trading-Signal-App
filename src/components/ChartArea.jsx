@@ -2,16 +2,17 @@ import React, { useEffect, useRef } from 'react';
 import { createChart, CrosshairMode } from 'lightweight-charts';
 import './ChartArea.css';
 
-// candles:  Candle[]  — from GET /api/assets/:symbol/candles
-// signal:   Signal    — from GET /api/assets/:symbol/signal (may be null)
-export default function ChartArea({ candles, signal }) {
+// candles: Candle[] from GET /api/candles/:symbol
+// signal: model response from GET /api/signals/:symbol (may be null)
+export default function ChartArea({ candles, signal, symbol }) {
   const containerRef = useRef(null);
   const chartRef = useRef(null);
   const seriesRef = useRef(null);
+  const symbolRef = useRef(null);
+  const lastBarTimeRef = useRef(null);
 
-  // Create chart once.
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current) return undefined;
 
     const chart = createChart(containerRef.current, {
       layout: {
@@ -41,62 +42,79 @@ export default function ChartArea({ candles, signal }) {
     chartRef.current = chart;
     seriesRef.current = series;
 
-    return () => chart.remove();
+    return () => {
+      chart.remove();
+      chartRef.current = null;
+      seriesRef.current = null;
+    };
   }, []);
 
-  // Update candle data.
-  useEffect(() => {
-    if (!seriesRef.current || !candles?.length) return;
-    seriesRef.current.setData(candles);
-    chartRef.current?.timeScale().fitContent();
-  }, [candles]);
-
-  // Draw signal overlays: entry (blue dashed), TP (green solid), SL (red solid),
-  // plus a marker pin at the execution candle.
   useEffect(() => {
     const series = seriesRef.current;
-    if (!series) return;
+    if (!series || !symbol) return;
+
+    if (symbolRef.current !== symbol) {
+      symbolRef.current = symbol;
+      lastBarTimeRef.current = null;
+      series.setData(candles ?? []);
+      if (candles?.length) {
+        lastBarTimeRef.current = candles[candles.length - 1].time;
+        chartRef.current?.timeScale().fitContent();
+      }
+      return;
+    }
+
+    if (!candles?.length || lastBarTimeRef.current === null) return;
+
+    const currentBar = candles.find((candle) => candle.time === lastBarTimeRef.current);
+    if (currentBar) series.update(currentBar);
+
+    for (const candle of candles) {
+      if (candle.time > lastBarTimeRef.current) {
+        series.update(candle);
+        lastBarTimeRef.current = candle.time;
+      }
+    }
+  }, [candles, symbol]);
+
+  useEffect(() => {
+    const series = seriesRef.current;
+    if (!series) return undefined;
 
     const priceLines = [];
-    if (signal) {
-      priceLines.push(
-        series.createPriceLine({
-          price: signal.entryPrice,
+    if (signal?.status === 'ok' && ['BUY', 'SELL'].includes(signal.direction) && signal.levels) {
+      const levels = [
+        {
+          price: signal.levels.entry,
           color: '#087bff',
           lineWidth: 2,
-          lineStyle: 2, // dashed
+          lineStyle: 2,
           title: 'Entry',
-        }),
-        series.createPriceLine({
-          price: signal.takeProfit,
+        },
+        {
+          price: signal.levels.target,
           color: '#16a34a',
           lineWidth: 2,
-          lineStyle: 0, // solid
-          title: `TP  +${signal.tpPips}p`,
-        }),
-        series.createPriceLine({
-          price: signal.stopLoss,
+          lineStyle: 0,
+          title: 'Take Profit',
+        },
+        {
+          price: signal.levels.stop,
           color: '#dc2626',
           lineWidth: 2,
           lineStyle: 0,
-          title: `SL  -${signal.slPips}p`,
-        })
-      );
-
-      series.setMarkers([
-        {
-          time: signal.executedAt,
-          position: signal.action === 'BUY' ? 'belowBar' : 'aboveBar',
-          color: signal.action === 'BUY' ? '#16a34a' : '#dc2626',
-          shape: signal.action === 'BUY' ? 'arrowUp' : 'arrowDown',
-          text: signal.action,
+          title: 'Stop Loss',
         },
-      ]);
+      ];
+      for (const level of levels) {
+        if (Number.isFinite(level.price)) {
+          priceLines.push(series.createPriceLine(level));
+        }
+      }
     }
 
     return () => {
       priceLines.forEach((line) => series.removePriceLine(line));
-      series.setMarkers([]);
     };
   }, [signal]);
 
