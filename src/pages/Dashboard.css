@@ -19,6 +19,20 @@
 
 .dashboard__header h1 { font-size: 24px; }
 
+.dashboard__signout {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dashboard__signout:hover { border-color: var(--accent); }
+.dashboard__signout:disabled { opacity: 0.6; cursor: default; }
+
 .dashboard__symbol {
   color: var(--text-faint);
   font-size: 12.5px;

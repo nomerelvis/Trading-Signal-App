@@ -1,41 +1,87 @@
 .sidebar {
-  width: var(--sidebar-w);
-  flex-shrink: 0;
-  background: var(--panel);
-  border-right: 1px solid var(--hairline);
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
   position: sticky;
   top: 0;
+  z-index: 5;
+  display: flex;
+  flex: 0 0 64px;
+  flex-direction: column;
+  width: 64px;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--panel);
+  border-right: 1px solid var(--hairline);
+  transition:
+    flex-basis 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.sidebar:hover,
+.sidebar:focus-within {
+  flex-basis: var(--sidebar-w);
+  width: var(--sidebar-w);
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.32);
 }
 
 .sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--hairline);
   font-family: var(--font-display);
   font-size: 18px;
-  padding: 22px 22px 18px;
-  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
 }
 
-.sidebar__brand span { color: var(--accent); }
+.sidebar__brand-mark {
+  display: grid;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sidebar__brand-name {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 180ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sidebar:hover .sidebar__brand-name,
+.sidebar:focus-within .sidebar__brand-name { opacity: 1; transform: translateX(0); }
+.sidebar__brand-name span { color: var(--accent); }
 
 .sidebar__nav {
   display: flex;
-  flex-direction: column;
-  padding: 14px 12px;
-  gap: 2px;
   flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 8px;
 }
 
 .sidebar__nav-item {
-  text-align: left;
-  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 208px;
+  min-height: 42px;
+  padding: 0 12px;
+  overflow: hidden;
   border: none;
-  color: var(--text-muted);
-  padding: 9px 12px;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
-  font-weight: 500;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  white-space: nowrap;
 }
 
 .sidebar__nav-item:hover { color: var(--text-primary); }
@@ -45,8 +91,25 @@
   color: #fff;
 }
 
+.sidebar__nav-icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.sidebar__nav-label {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 180ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sidebar:hover .sidebar__nav-label,
+.sidebar:focus-within .sidebar__nav-label { opacity: 1; transform: translateX(0); }
+
 .sidebar__footer {
-  padding: 16px;
+  padding: 14px 12px;
+  overflow: hidden;
   border-top: 1px solid var(--hairline);
 }
 
@@ -54,63 +117,109 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 200px;
+  min-height: 28px;
   margin-bottom: 14px;
+  opacity: 0;
 }
 
+.sidebar:hover .sidebar__tier,
+.sidebar:focus-within .sidebar__tier { opacity: 1; }
+
 .sidebar__tier-badge {
-  font-size: 11px;
-  color: var(--text-muted);
-  border: 1px solid var(--hairline);
   padding: 3px 8px;
+  border: 1px solid var(--hairline);
   border-radius: 20px;
+  color: var(--text-muted);
+  font-size: 11px;
 }
 
 .sidebar__tier-badge.is-premium {
+  border-color: rgba(22, 163, 74, 0.35);
   color: var(--gauge-green);
-  border-color: rgba(22,163,74,0.35);
 }
 
 .sidebar__upgrade {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 20px;
   background: var(--accent);
   color: #fff;
-  border: none;
   font-size: 11px;
   font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 20px;
 }
 
 .sidebar__user {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 208px;
+  min-height: 36px;
   margin-bottom: 12px;
 }
 
 .sidebar__avatar {
+  display: flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
   width: 30px;
   height: 30px;
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
   font-size: 13px;
+  font-weight: 700;
 }
 
+.sidebar__user-meta {
+  opacity: 0;
+  transform: translateX(-8px);
+  white-space: nowrap;
+  transition:
+    opacity 180ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sidebar:hover .sidebar__user-meta,
+.sidebar:focus-within .sidebar__user-meta { opacity: 1; transform: translateX(0); }
 .sidebar__user-name { font-size: 13px; font-weight: 600; }
-.sidebar__user-email { font-size: 11.5px; color: var(--text-faint); }
+.sidebar__user-email { color: var(--text-faint); font-size: 11.5px; }
 
 .sidebar__logout {
-  width: 100%;
-  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 208px;
+  min-height: 38px;
+  padding: 0 12px;
   border: 1px solid var(--hairline);
-  color: var(--text-muted);
-  padding: 8px 0;
   border-radius: var(--radius-sm);
-  font-size: 12.5px;
+  background: transparent;
+  color: var(--text-muted);
+  text-align: left;
+  white-space: nowrap;
 }
 
-.sidebar__logout:hover { color: var(--text-primary); border-color: var(--text-faint); }
+.sidebar__logout:hover { border-color: var(--text-faint); color: var(--text-primary); }
+.sidebar__logout-icon { flex: 0 0 24px; width: 24px; height: 24px; }
+.sidebar__logout-label {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 180ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sidebar:hover .sidebar__logout-label,
+.sidebar:focus-within .sidebar__logout-label { opacity: 1; transform: translateX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar__brand-name,
+  .sidebar__nav-label,
+  .sidebar__user-meta,
+  .sidebar__logout-label { transition: none; }
+  .sidebar__brand-name,
+  .sidebar__nav-label,
+  .sidebar__user-meta,
+  .sidebar__logout-label { transform: none; }
+}

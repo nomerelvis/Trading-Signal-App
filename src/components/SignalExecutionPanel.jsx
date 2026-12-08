@@ -35,6 +35,12 @@ export default function SignalExecutionPanel({ signal, symbol }) {
         <span className="signal-status">As of {signal.asOf ?? '\u2014'}</span>
       </div>
 
+      {signal.preliminary && (
+        <p className="signal-panel__notice">
+          Preliminary signal: using {signal.warmupDays ?? 0}/{signal.needDays ?? 0} saved days. It may be less reliable until the full history is available.
+        </p>
+      )}
+
       {!isFlat && (
         <div className="signal-panel__grid">
           <div className="signal-metric">

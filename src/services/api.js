@@ -1,8 +1,8 @@
 /** API wrappers for authentication and live market data. */
 
 const BASE_URL = '/api';
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000').replace(/\/+$/, '');
 const MARKET_API_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000').replace(/\/+$/, '');
-export const USE_MOCKS = true; // Authentication remains in demo mode; dashboard market data uses live endpoints.
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE_URL}${path}`, {
@@ -17,6 +17,29 @@ async function request(path, options = {}) {
   return res.json();
 }
 
+async function authRequest(path, { token, ...options } = {}) {
+  const headers = { 'Content-Type': 'application/json', ...options.headers };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const response = await fetch(`${API_BASE_URL}/api${path}`, {
+    ...options,
+    headers,
+  });
+  let body;
+  try {
+    body = await response.json();
+  } catch {
+    body = null;
+  }
+
+  if (!response.ok) {
+    const error = new Error(body?.detail || `Request failed: ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  return body;
+}
+
 async function marketRequest(path) {
   const response = await fetch(`${MARKET_API_URL}/api${path}`);
   if (!response.ok) {
@@ -26,17 +49,17 @@ async function marketRequest(path) {
 }
 
 /* ---------------------------- Auth --------------------------- */
-// POST /api/auth/signup        { email, password, displayName } -> { user, token }
-export const signup = (payload) => request('/auth/signup', { method: 'POST', body: JSON.stringify(payload) });
+// POST /api/auth/signup        { email, password } -> { token, user }
+export const signUp = (payload) => authRequest('/auth/signup', { method: 'POST', body: JSON.stringify(payload) });
 
-// POST /api/auth/login         { email, password } -> { user, token }
-export const login = (payload) => request('/auth/login', { method: 'POST', body: JSON.stringify(payload) });
+// POST /api/auth/login         { email, password } -> { token, user }
+export const signIn = (payload) => authRequest('/auth/login', { method: 'POST', body: JSON.stringify(payload) });
 
-// POST /api/auth/logout        -> { success: true }
-export const logout = () => request('/auth/logout', { method: 'POST' });
+// POST /api/auth/logout        Authorization: Bearer <token>
+export const logout = (token) => authRequest('/auth/logout', { method: 'POST', token });
 
-// GET  /api/auth/me            -> User
-export const getCurrentUser = () => request('/auth/me');
+// GET  /api/auth/me            Authorization: Bearer <token> -> User
+export const getCurrentUser = (token) => authRequest('/auth/me', { method: 'GET', token });
 
 /* --------------------------- Assets ---------------------------- */
 // GET /api/assets -> { symbol, name, hasSignal }[]

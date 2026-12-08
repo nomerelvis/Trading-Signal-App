@@ -1,17 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { useAuth } from '../context/AuthContext.jsx';
 import * as api from '../services/api.js';
 import Sidebar from '../components/Sidebar.jsx';
 import AssetSwapBar from '../components/AssetSwapBar.jsx';
 import ChartArea from '../components/ChartArea.jsx';
 import SignalExecutionPanel from '../components/SignalExecutionPanel.jsx';
 import MarketStrengthGauge from '../components/MarketStrengthGauge.jsx';
-import PaywallGuard from '../components/PaywallGuard.jsx';
 import TickerMarquee from '../components/TickerMarquee.jsx';
 import './Dashboard.css';
 
 export default function Dashboard() {
-  const { user } = useAuth();
   const [navSection, setNavSection] = useState('signals');
   const [assets, setAssets] = useState([]);
   const [activeSymbol, setActiveSymbol] = useState(null);
@@ -31,10 +28,9 @@ export default function Dashboard() {
         if (list.some((asset) => !asset || typeof asset.symbol !== 'string' || !asset.symbol)) {
           throw new Error('Asset response contains an invalid symbol');
         }
-        const dashboardAssets = list.map((asset, index) => ({
+        const dashboardAssets = list.map((asset) => ({
           ...asset,
           displayName: asset.name ?? asset.symbol,
-          locked: index > 0,
         }));
         if (!isMounted) return;
         setAssets(dashboardAssets);
@@ -52,14 +48,9 @@ export default function Dashboard() {
   }, []);
 
   const activeAsset = assets.find((asset) => asset.symbol === activeSymbol);
-  const isLocked = activeAsset?.locked && user?.tier !== 'premium';
 
   useEffect(() => {
     if (!activeSymbol) return undefined;
-    if (isLocked) {
-      setLoading(false);
-      return undefined;
-    }
 
     setLoading(true);
     let isActive = true;
@@ -117,7 +108,7 @@ export default function Dashboard() {
       window.clearInterval(candlesInterval);
       window.clearInterval(signalInterval);
     };
-  }, [activeSymbol, isLocked]);
+  }, [activeSymbol]);
 
   const selectAsset = (symbol) => {
     if (symbol === activeSymbol) return;
@@ -150,14 +141,13 @@ export default function Dashboard() {
         <div className="dashboard__body">
           <div className="dashboard__primary">
             <div className="dashboard__chart-wrap">
-              {isLocked && <PaywallGuard symbol={activeSymbol} onUpgrade={() => setNavSection('account')} />}
-              {!loading && <ChartArea candles={candles} signal={isLocked ? null : signal} symbol={activeSymbol} />}
+              {!loading && <ChartArea candles={candles} signal={signal} symbol={activeSymbol} />}
             </div>
-            <SignalExecutionPanel signal={isLocked ? null : signal} symbol={activeSymbol} />
+            <SignalExecutionPanel signal={signal} symbol={activeSymbol} />
           </div>
 
           <div className="dashboard__side">
-            <MarketStrengthGauge signal={isLocked ? null : signal} />
+            <MarketStrengthGauge signal={signal} />
           </div>
         </div>
       </main>

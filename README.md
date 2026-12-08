@@ -1,8 +1,7 @@
 # SignalWire — Frontend
 
-React frontend for a forex/commodity signal dashboard. Builds and runs standalone
-against mock data (`USE_MOCKS = true` in `src/services/api.js`) so you can review
-the UI before the backend exists.
+React frontend for a forex/commodity signal dashboard. It opens directly in a
+guest preview mode without sign-in and reads market data from the local backend.
 
 ## Run it
 
@@ -17,7 +16,6 @@ npm run build     # production build, verified working
 ```
 src/
   pages/
-    Login.jsx          — first-gate login/signup screen
     Dashboard.jsx       — sidebar + asset bar + chart + panel + gauge
   components/
     Sidebar.jsx
@@ -27,7 +25,7 @@ src/
     MarketStrengthGauge.jsx
     PaywallGuard.jsx
   context/
-    AuthContext.jsx      — session state, swap MOCK_USER for real auth later
+    AuthContext.jsx      — retained auth flow, currently bypassed in preview mode
   services/
     api.js               — THE BACKEND CONTRACT (read this first)
     mockData.js           — fake data generator, delete once backend is live
@@ -51,5 +49,5 @@ return, in the shapes documented in `api.js`.
 
 - Uses `lightweight-charts` v4 API (`chart.addCandlestickSeries`, price lines,
   `setMarkers`). If you upgrade to v5, the series-creation API changes.
-- Paywall gating is client-side only right now (`asset.locked && user.tier !== 'premium'`).
-  The backend must also enforce this — never trust the frontend for access control.
+- Sign-in and paywall UI are bypassed in preview mode; restore authentication and
+  server-side access checks before deploying to production.

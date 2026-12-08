@@ -44,6 +44,12 @@
 .signal-status--hit_tp { color: var(--gauge-green); border-color: rgba(22,163,74,0.35); }
 .signal-status--hit_sl { color: var(--gauge-red); border-color: rgba(220,38,38,0.35); }
 
+.signal-panel__notice {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: -4px 0 16px;
+}
+
 .signal-panel__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
