@@ -53,3 +53,30 @@
   font-size: 10.5px;
   color: var(--text-faint);
 }
+
+@media (max-width: 768px) {
+  .gauge {
+    width: 100%;
+    max-width: 320px;
+    padding: 14px;
+  }
+
+  .gauge__svg {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+  }
+
+  .gauge__score {
+    font-size: clamp(26px, 7vw, 30px);
+  }
+
+  .gauge__label {
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+
+  .gauge__legend {
+    max-width: 240px;
+    font-size: 12px;
+  }
+}

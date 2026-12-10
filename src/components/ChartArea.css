@@ -5,3 +5,12 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
 }
+
+@media (max-width: 768px) {
+  .chart-area {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: clamp(250px, 72vw, 360px);
+  }
+}
