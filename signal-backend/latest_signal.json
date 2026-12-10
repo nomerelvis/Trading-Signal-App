@@ -1,0 +1,23 @@
+{
+  "asset": "XAUUSD",
+  "name": "Gold",
+  "model": "GLD options imbalance",
+  "asOf": "2026-12-09",
+  "updatedAt": "2026-12-09T20:58:36+00:00",
+  "status": "ok",
+  "warmupDays": 21,
+  "needDays": 20,
+  "preliminary": false,
+  "direction": "FLAT",
+  "strength": 50,
+  "gaugeLabel": "Neutral",
+  "underlying": {
+    "symbol": "GLD",
+    "price": 352.5400085449219
+  },
+  "imbalance": -0.1789423359457383,
+  "iv": 0.2969769575536721,
+  "skew": -0.13418254548154804,
+  "signal": 0.32778152349303635,
+  "ivPercentile": 0.7142857142857143
+}

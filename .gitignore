@@ -1,9 +1,8 @@
-node_modules
+﻿node_modules
 dist
 .env
 .env.*
 !.env.example
-.env
 __pycache__/
 .venv/
 signal-backend/.env
@@ -12,5 +11,3 @@ signal-backend/.env.*
 signal-backend/__pycache__/
 signal-backend/.venv/
 signal-backend/data/
-signal-backend/latest_signal*.json
-signal-backend/signal_state*.json

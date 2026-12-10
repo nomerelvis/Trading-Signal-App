@@ -1,0 +1,23 @@
+{
+  "asset": "XAGUSD",
+  "name": "Silver",
+  "model": "SLV options imbalance",
+  "asOf": "2026-12-09",
+  "updatedAt": "2026-12-09T20:59:10+00:00",
+  "status": "ok",
+  "warmupDays": 23,
+  "needDays": 20,
+  "preliminary": false,
+  "direction": "FLAT",
+  "strength": 50,
+  "gaugeLabel": "Neutral",
+  "underlying": {
+    "symbol": "SLV",
+    "price": 42.5099983215332
+  },
+  "imbalance": -0.049518968728942056,
+  "iv": 0.5740860707062798,
+  "skew": -0.2834381064683415,
+  "signal": 0.1142722749753086,
+  "ivPercentile": 0.8260869565217391
+}
