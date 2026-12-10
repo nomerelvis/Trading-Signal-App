@@ -166,6 +166,68 @@
   width: 34px;
 }
 
+@media (max-width: 768px) {
+  .ticker {
+    width: auto;
+    max-width: none;
+    height: 56px;
+    margin: -16px -16px 14px;
+  }
+
+  .ticker__viewport::before,
+  .ticker__viewport::after {
+    height: 55px;
+  }
+
+  .ticker__item {
+    gap: 8px;
+    min-width: 170px;
+    padding: 0 12px;
+  }
+
+  .ticker__symbol,
+  .ticker__price {
+    font-size: 11px;
+  }
+
+  .ticker__change {
+    font-size: 10px;
+  }
+
+  .ticker__sparkline {
+    width: 36px;
+    height: 20px;
+  }
+
+  .ticker__updated {
+    height: 55px;
+    padding: 0 12px 0 24px;
+    font-size: 10px;
+  }
+
+  .ticker--unavailable {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .ticker__skeleton-item {
+    flex-basis: 170px;
+    gap: 8px;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ticker {
+    margin: -12px -12px 12px;
+  }
+
+  .ticker__item {
+    min-width: 160px;
+    padding: 0 10px;
+  }
+}
+
 @keyframes ticker-scroll {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }

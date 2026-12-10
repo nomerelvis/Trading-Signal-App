@@ -76,6 +76,41 @@
 
 .asset-pill__lock { font-size: 11px; opacity: 0.7; }
 
+@media (max-width: 768px) {
+  .asset-bar {
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+    padding: 4px 2px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .asset-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .asset-pill {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 14px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .asset-bar {
+    gap: 6px;
+  }
+
+  .asset-pill {
+    padding: 8px 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .asset-bar__indicator,
   .asset-pill { transition: none; }
