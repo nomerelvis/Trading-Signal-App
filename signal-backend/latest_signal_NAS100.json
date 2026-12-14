@@ -2,10 +2,10 @@
   "asset": "NAS100",
   "name": "Nasdaq 100",
   "model": "QQQ options imbalance",
-  "asOf": "2026-12-09",
-  "updatedAt": "2026-12-09T21:00:20+00:00",
+  "asOf": "2026-12-14",
+  "updatedAt": "2026-12-14T14:56:50+00:00",
   "status": "ok",
-  "warmupDays": 21,
+  "warmupDays": 24,
   "needDays": 20,
   "preliminary": false,
   "direction": "FLAT",
@@ -13,11 +13,11 @@
   "gaugeLabel": "Neutral",
   "underlying": {
     "symbol": "QQQ",
-    "price": 653.9199829101562
+    "price": 647.5413208007812
   },
-  "imbalance": -0.3932943057991408,
-  "iv": 0.30339290961226134,
-  "skew": -0.10445427008420019,
-  "signal": 0.14063993626796445,
-  "ivPercentile": 0.7142857142857143
+  "imbalance": -0.4194764964433189,
+  "iv": 0.27904479654647557,
+  "skew": 0.02013644345216503,
+  "signal": 0.18199148633121726,
+  "ivPercentile": 0.4166666666666667
 }

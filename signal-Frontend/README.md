@@ -31,19 +31,26 @@ src/
     mockData.js           — fake data generator, delete once backend is live
 ```
 
-## Wiring up the backend
+## Connecting the backend
 
-Everything the backend needs to implement lives in `src/services/api.js` as
-commented endpoint signatures and JSDoc data shapes: auth (signup/login/logout/me),
-assets, candles, active signal, signal history, and market strength. Flip
-`USE_MOCKS` to `false` once those routes exist — no component code needs to
-change, since components only ever call the functions in `api.js`.
+The frontend calls the FastAPI backend under `/api`. In local development,
+Vite proxies those requests to `http://localhost:8000` (start the backend from
+`signal-backend` with `python -m uvicorn main:app --port 8000`). In production,
+set `VITE_API_URL` to the backend's public origin, for example
+`https://your-backend.example.com` (no trailing slash or `/api`), in the
+frontend build environment and rebuild/redeploy the frontend. If the frontend
+and backend share an origin behind a reverse proxy, leave `VITE_API_URL` unset
+and configure that proxy to forward `/api` to FastAPI.
 
-The one piece intentionally left as a stub is the analytics itself (RSI/MACD/MA
-convergence → the 0–100 strength score, and whatever generates BUY/SELL signals).
-That's backend logic to design when you get there; the frontend just renders
-whatever `GET /api/assets/:symbol/strength` and `GET /api/assets/:symbol/signal`
-return, in the shapes documented in `api.js`.
+For a separately hosted backend, set `CORS_ORIGINS` on the backend to the
+frontend's exact public origin, for example `https://your-frontend.example.com`.
+The backend must listen on `0.0.0.0` and the port assigned by the hosting
+platform.
+
+The API serves signal snapshots from `signal-backend/latest_signal*.json`;
+it does not run the signal model when a request arrives. Ensure these files are
+present in the deployed backend, or run `live_signal.py` there on its schedule
+to generate/update them. A missing file produces a `not_ready` response.
 
 ## Notes
 

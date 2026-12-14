@@ -2,33 +2,22 @@
   "asset": "US500",
   "name": "S&P 500",
   "model": "SPY options imbalance",
-  "asOf": "2026-12-09",
-  "updatedAt": "2026-12-09T20:59:31+00:00",
+  "asOf": "2026-12-14",
+  "updatedAt": "2026-12-14T14:56:40+00:00",
   "status": "ok",
-  "warmupDays": 19,
+  "warmupDays": 22,
   "needDays": 20,
-  "preliminary": true,
-  "direction": "SELL",
-  "strength": 47,
+  "preliminary": false,
+  "direction": "FLAT",
+  "strength": 50,
   "gaugeLabel": "Neutral",
   "underlying": {
     "symbol": "SPY",
-    "price": 724.22998046875,
-    "entry": 724.22998046875,
-    "stop": 732.22998046875,
-    "target": 660.6508558979413
+    "price": 709.9000244140625
   },
-  "imbalance": -0.4476783142457971,
-  "iv": 0.21977890689816867,
-  "skew": -0.10065366936552161,
-  "signal": -0.02807390644041924,
-  "ivPercentile": 0.8421052631578947,
-  "stopPct": 1.1046214898231757,
-  "riskReward": 7.95,
-  "levels": {
-    "entry": 7259.25,
-    "stop": 7339.437235499989,
-    "target": 6621.970720644678,
-    "priceSource": "^GSPC"
-  }
+  "imbalance": -0.4520815371201108,
+  "iv": 0.21103495723144594,
+  "skew": -0.004718990614512836,
+  "signal": 0.1740441089681346,
+  "ivPercentile": 0.6818181818181818
 }

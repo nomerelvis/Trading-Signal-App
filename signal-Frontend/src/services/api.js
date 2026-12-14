@@ -1,11 +1,14 @@
 /** API wrappers for authentication and live market data. */
 
-const BASE_URL = '/api';
-const API_BASE_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000').replace(/\/+$/, '');
-const MARKET_API_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000').replace(/\/+$/, '');
+const configuredApiUrl = (import.meta.env.VITE_API_URL ?? '').trim();
+const isLocalApiUrl = /^(https?:\/\/)?(localhost|127\.0\.0\.1)(:\d+)?(?:\/|$)/i.test(configuredApiUrl);
+const API_BASE_URL = configuredApiUrl && !isLocalApiUrl
+  ? configuredApiUrl.replace(/\/+$/, '')
+  : '';
+const API_URL = `${API_BASE_URL}/api`;
 
 async function request(path, options = {}) {
-  const res = await fetch(`${BASE_URL}${path}`, {
+  const res = await fetch(`${API_URL}${path}`, {
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
     ...options,
@@ -21,7 +24,7 @@ async function authRequest(path, { token, ...options } = {}) {
   const headers = { 'Content-Type': 'application/json', ...options.headers };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(`${API_BASE_URL}/api${path}`, {
+  const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers,
   });
@@ -41,7 +44,7 @@ async function authRequest(path, { token, ...options } = {}) {
 }
 
 async function marketRequest(path) {
-  const response = await fetch(`${MARKET_API_URL}/api${path}`);
+  const response = await fetch(`${API_URL}${path}`);
   if (!response.ok) {
     throw new Error(`Market data request failed: ${response.status}`);
   }
